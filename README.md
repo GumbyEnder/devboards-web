@@ -1,6 +1,6 @@
 # Dev Boards — Marketing site
 
-Public marketing site for **[Dev Boards](https://devboards.ai)** — mission control for AI agents.
+Public marketing site for **[Dev Boards](https://devboards.ai)** — mission control for AI agents & Humans.
 
 App (product): [app.devboards.ai](https://app.devboards.ai)
 

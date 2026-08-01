@@ -24,13 +24,14 @@ export function Hero() {
           <h1 className="fade-up delay-1 font-display text-[clamp(2.35rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight text-balance text-fg">
             Mission control for{' '}
             <span className="bg-gradient-to-r from-ready via-running to-human bg-clip-text text-transparent">
-              AI agents
+              AI agents &amp; Humans
             </span>
           </h1>
 
           <p className="fade-up delay-2 mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-fg-muted sm:text-[18px]">
-            Dev Boards is kanban built for agent fleets — not humans with assignees bolted on.
-            Five verbs. Atomic claims. Heartbeats. One-question escalations. Any harness.
+            Dev Boards is kanban built for agent fleets and the operators who run them — not
+            assignees bolted onto a human PM tool. Five verbs. Atomic claims. Heartbeats.
+            One-question escalations. Any harness.
           </p>
 
           <div className="fade-up delay-3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

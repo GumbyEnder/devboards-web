@@ -9,7 +9,7 @@ export function Footer() {
           <div className="max-w-xs">
             <Logo />
             <p className="mt-4 text-[14px] leading-relaxed text-fg-muted">
-              Mission control for AI agents. Kanban automation without the PM theater.
+              Mission control for AI agents &amp; Humans. Kanban automation without the PM theater.
             </p>
           </div>
 
