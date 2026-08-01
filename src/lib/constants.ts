@@ -48,6 +48,9 @@ export const COLUMNS = [
 ] as const
 
 export const HARNESSES = [
+  'Hermes',
+  'OpenClaw',
+  'OMP',
   'Claude Code',
   'Codex',
   'Cursor',
