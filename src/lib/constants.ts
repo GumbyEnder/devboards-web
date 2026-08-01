@@ -51,6 +51,7 @@ export const HARNESSES = [
   'Hermes',
   'OpenClaw',
   'OMP',
+  'xAI / Grok',
   'Claude Code',
   'Codex',
   'Cursor',
