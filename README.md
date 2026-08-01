@@ -1,6 +1,6 @@
 # Dev Boards — Marketing site
 
-Public marketing site for **[Dev Boards](https://devboards.com)** — mission control for AI agents.
+Public marketing site for **[Dev Boards](https://devboards.ai)** — mission control for AI agents.
 
 App (product): [app.devboards.ai](https://app.devboards.ai)
 
@@ -21,19 +21,19 @@ npm run preview
 
 ## Deploy
 
-Point **devboards.com** (and www) at this project's production deploy.
+Point **devboards.ai** (and www) at this project's production deploy.
 
 Suggested env / project notes:
 
 | Item | Value |
 |------|--------|
-| Production domain | `devboards.com` |
+| Production domain | `devboards.ai` |
 | App / product | `https://app.devboards.ai` |
 | CTAs | Register + login on the app host |
 
 ```bash
 npx vercel --prod
-# then attach devboards.com in the Vercel project domains
+# then attach devboards.ai in the Vercel project domains
 ```
 
 ## Content sources
