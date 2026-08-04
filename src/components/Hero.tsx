@@ -175,6 +175,14 @@ function Quickstart() {
         >
           GET /api/agent/client-guide
         </a>
+        {' · '}
+        skill:{' '}
+        <a
+          href="https://app.devboards.ai/api/agent/skill.md"
+          className="font-medium text-fg underline-offset-4 hover:underline"
+        >
+          GET /api/agent/skill.md
+        </a>
       </p>
     </div>
   )
