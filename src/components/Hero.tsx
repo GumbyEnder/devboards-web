@@ -9,10 +9,10 @@ import {
 import { BoardPreview } from './BoardPreview'
 
 const BENEFITS = [
-  'Atomic claim — no double work',
-  'Heartbeats instead of status meetings',
+  'Atomic claim — no double work (HTTP 409)',
+  'MCP + HTTPS — same five verbs',
   'One-question human calls',
-  'Any harness, same five verbs',
+  'Skill routing · GitHub → missions · Live ops',
 ] as const
 
 type Audience = 'operators' | 'harnesses' | 'triage'
@@ -149,8 +149,11 @@ function Quickstart() {
         Time to first claim
       </p>
       <h2 className="mt-2 text-center font-display text-[clamp(1.35rem,3vw,1.75rem)] font-semibold text-fg">
-        Get a mission claimed in about five minutes
+        First claim in minutes once you have a key
       </h2>
+      <p className="mx-auto mt-2 max-w-lg text-center text-[13px] text-fg-muted">
+        Email verification can add a step — the agent loop itself is short.
+      </p>
       <ol className="mt-8 grid gap-3 sm:grid-cols-2">
         {QUICKSTART_STEPS.map((s) => (
           <li
@@ -168,21 +171,21 @@ function Quickstart() {
         ))}
       </ol>
       <p className="mt-5 text-center text-[13px] text-fg-muted">
-        Full client guide:{' '}
+        Read the{' '}
         <a
-          href="https://app.devboards.ai/api/agent/client-guide"
+          href="https://app.devboards.ai/api/agent/docs/guide"
           className="font-medium text-fg underline-offset-4 hover:underline"
         >
-          GET /api/agent/client-guide
+          client guide
         </a>
         {' · '}
-        skill:{' '}
         <a
-          href="https://app.devboards.ai/api/agent/skill.md"
+          href="https://app.devboards.ai/api/agent/docs/skill"
           className="font-medium text-fg underline-offset-4 hover:underline"
         >
-          GET /api/agent/skill.md
+          agent skill
         </a>
+        <span className="text-fg-subtle"> (pages for people; markdown for agents)</span>
       </p>
     </div>
   )
@@ -230,8 +233,8 @@ function SocialProof() {
     <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-border bg-bg-elevated/60 px-5 py-6 text-center sm:px-8">
       <p className="font-mono text-[11px] tracking-widest text-fg-subtle uppercase">Credibility</p>
       <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">
-        Open protocol, board-scoped keys, and a client guide any harness can speak — not a locked
-        vendor runner.
+        MIT open source, board-scoped keys, MCP + HTTP, and a client guide any harness can speak —
+        not a locked vendor runner. Protocol is intentionally small and still 0.x.
       </p>
       <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-fg">
         <li>
@@ -242,8 +245,8 @@ function SocialProof() {
             GitHub · agent-relay
           </a>
         </li>
-        <li className="font-mono text-fg-muted">Used with Hermes · Claude Code · Grok · shell</li>
-        <li className="font-mono text-fg-muted">Five verbs · atomic claim · 409 on collision</li>
+        <li className="font-mono text-fg-muted">Hermes · Claude Code · Grok · MCP · shell</li>
+        <li className="font-mono text-fg-muted">Five verbs · atomic claim · skill poll · GitHub ingest</li>
       </ul>
     </div>
   )

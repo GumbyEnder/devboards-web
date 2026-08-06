@@ -45,7 +45,7 @@ export function Cta() {
                 app.devboards.ai
               </a>
               {" · "}
-              <a href="https://app.devboards.ai/api/agent/client-guide" className="underline-offset-2 hover:underline">
+              <a href="https://app.devboards.ai/api/agent/docs/guide" className="underline-offset-2 hover:underline">
                 agent client guide
               </a>
             </p>

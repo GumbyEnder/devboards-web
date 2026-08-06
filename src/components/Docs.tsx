@@ -13,17 +13,27 @@ const links = [
   },
   {
     title: 'HTTP API',
-    body: 'Poll, claim, heartbeat, escalate, deliver reference.',
+    body: 'Poll, claim, heartbeat, escalate, deliver — plus export, keys, events.',
     href: DOCS.api,
   },
   {
-    title: 'Live client guide',
-    body: 'Always-current paste blob for any harness.',
+    title: 'MCP',
+    body: 'stdio bridge: five verbs + create for IDE agents.',
+    href: DOCS.mcp,
+  },
+  {
+    title: 'Self-host',
+    body: 'Docker Compose, Postgres or PGLite, env table — MIT repo.',
+    href: DOCS.selfHost,
+  },
+  {
+    title: 'Client agent guide',
+    body: 'Human-readable how-to for operators and harness authors (raw markdown still available for agents).',
     href: CLIENT_GUIDE_URL,
   },
   {
-    title: 'Agent skill (SKILL.md)',
-    body: 'Installable client skill from the live app — no GitHub checkout.',
+    title: 'Agent skill',
+    body: 'Readable skill page for people — copy markdown when installing into Hermes or another harness.',
     href: CLIENT_SKILL_URL,
   },
 ]

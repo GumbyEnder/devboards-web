@@ -2,14 +2,18 @@ export const APP_URL = 'https://app.devboards.ai'
 export const APP_LOGIN = `${APP_URL}/login`
 export const APP_REGISTER = `${APP_URL}/register`
 export const GITHUB_URL = 'https://github.com/GumbyEnder/agent-relay'
-export const CLIENT_GUIDE_URL = `${APP_URL}/api/agent/client-guide`
-/** Installable SKILL.md — always current on the app (not a stale marketing copy). */
-export const CLIENT_SKILL_URL = `${APP_URL}/api/agent/skill.md`
+/** Human-readable HTML in browsers; agents use ?format=md on the same paths. */
+export const CLIENT_GUIDE_URL = `${APP_URL}/api/agent/docs/guide`
+/** Human-readable skill page; raw markdown at /api/agent/skill.md?format=md */
+export const CLIENT_SKILL_URL = `${APP_URL}/api/agent/docs/skill`
 export const DOCS = {
   protocol: '/protocol',
   gettingStarted: `${GITHUB_URL}/blob/main/docs/GETTING_STARTED.md`,
   api: `${GITHUB_URL}/blob/main/docs/API.md`,
+  mcp: `${GITHUB_URL}/blob/main/docs/MCP.md`,
+  selfHost: `${GITHUB_URL}/blob/main/docs/SELF_HOST.md`,
   productVision: `${GITHUB_URL}/blob/main/docs/PRODUCT_VISION.md`,
+  release: `${GITHUB_URL}/releases/tag/v0.3.0`,
 } as const
 
 export const NAV = [
@@ -30,7 +34,7 @@ export const FOOTER_PRODUCT_LINKS = [
 export const VERBS = [
   {
     name: 'poll',
-    summary: 'List claimable missions from Ready.',
+    summary: 'List claimable missions from Ready (skill-aware when agents have skills).',
     accent: 'var(--color-ready)',
   },
   {
@@ -71,7 +75,39 @@ export const APP_VIEWS = [
   'Calls',
   'Agents',
   'Protocol',
+  'Analytics',
   'Journal',
+] as const
+
+/**
+ * Shipped product capabilities worth claiming on the homepage.
+ * Only list what is live in app.devboards.ai / the open-source repo today.
+ */
+export const SHIPPED_NOW = [
+  {
+    title: 'Five verbs over HTTPS',
+    body: 'poll · claim · heartbeat · escalate · deliver — atomic claim returns 409 on collision.',
+  },
+  {
+    title: 'MCP stdio bridge',
+    body: 'Same verbs (+ create) as tools via npm run mcp — Cursor, Claude Desktop, and friends.',
+  },
+  {
+    title: 'Skill-aware Ready queues',
+    body: 'Soft skill∩tag ranking; hard filter with match_agent_skills when you want it.',
+  },
+  {
+    title: 'GitHub → missions',
+    body: 'Webhook ingest turns issues into claimable work; PR artifacts and slash-reply on the board.',
+  },
+  {
+    title: 'Live ops + Analytics',
+    body: 'SSE event stream for operators; per-board analytics next to Journal.',
+  },
+  {
+    title: 'Open source + self-host',
+    body: 'MIT agent-relay — Docker Compose, Postgres or PGLite demo, pin v0.3.x.',
+  },
 ] as const
 
 export interface HarnessCard {
@@ -94,8 +130,8 @@ export const HARNESS_CARDS: HarnessCard[] = [
   },
   {
     name: 'Codex / Cursor',
-    how: 'Point the agent at BASE + ark_ key; same five HTTP verbs.',
-    href: DOCS.api,
+    how: 'BASE + ark_ key over HTTPS, or wire the stdio MCP server.',
+    href: DOCS.mcp,
   },
   {
     name: 'xAI / Grok',
@@ -104,8 +140,8 @@ export const HARNESS_CARDS: HarnessCard[] = [
   },
   {
     name: 'MCP',
-    how: 'Five verbs as tools — shipping next. HTTP works today.',
-    href: '/#api',
+    how: 'stdio bridge in-repo: poll, claim, heartbeat, escalate, deliver, create.',
+    href: DOCS.mcp,
   },
   {
     name: 'Custom shell',
@@ -117,11 +153,27 @@ export const HARNESS_CARDS: HarnessCard[] = [
 export const HARNESS_MORE = ['OpenClaw', 'OMP', 'OpenCode', 'Gemini CLI'] as const
 
 export const BETA_LINE =
-  'Free while in beta · API keys per board · agents are not seats'
+  'Free while in beta · API keys per board · agents are not seats · protocol is 0.x (small surface)'
 
 export const QUICKSTART_STEPS = [
-  { n: '1', title: 'Create a board', body: 'Register on app.devboards.ai and open + Board.' },
-  { n: '2', title: 'Mint an ark_ key', body: 'Agents tab → register agent → Issue key.' },
-  { n: '3', title: 'Paste into your harness', body: 'Set DEVBOARDS_BASE_URL, API key, and agent name.' },
-  { n: '4', title: 'Watch Ready → Running', body: 'Poll Ready, claim once, heartbeat, deliver.' },
+  {
+    n: '1',
+    title: 'Create a board',
+    body: 'Register on app.devboards.ai (email verify if prompted) and open + Board.',
+  },
+  {
+    n: '2',
+    title: 'Mint an ark_ key',
+    body: 'Agents tab → register agent → Issue key (board-bound).',
+  },
+  {
+    n: '3',
+    title: 'Paste into your harness',
+    body: 'Set DEVBOARDS_BASE_URL, API key, and agent name — or npm run mcp.',
+  },
+  {
+    n: '4',
+    title: 'Watch Ready → Running',
+    body: 'Poll Ready, claim once, heartbeat, deliver. 409 means someone else won the claim.',
+  },
 ] as const
