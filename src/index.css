@@ -24,8 +24,9 @@
   --color-done: #6b7280;
 
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* System UI for body — fewer webfont bytes; display+mono still branded */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
 
   --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.55);
   --shadow-glow-ready: 0 0 40px rgba(91, 141, 239, 0.12);
@@ -137,6 +138,31 @@
   .delay-5 {
     animation-delay: 0.4s;
   }
+
+  /* Protocol verb cards: one-shot stagger when parent [data-stagger=on] */
+  .stagger-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-stagger='off'] .stagger-item {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-stagger='on'] .stagger-item {
+    animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep cards fully visible; global rule already collapses animation duration */
+  [data-stagger='off'] .stagger-item,
+  [data-stagger='on'] .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
 
 @keyframes fade-up {
@@ -180,4 +206,65 @@
 
 .running-col {
   animation: column-glow 3.2s ease-in-out infinite;
+}
+
+/* Hero accent: solid high-contrast default; gradient only when clip is supported
+   and user has not requested more contrast. */
+.hero-accent {
+  color: var(--color-fg);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-accent {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-ready),
+      var(--color-running),
+      var(--color-human)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .hero-accent {
+    background-image: none;
+    color: var(--color-fg);
+    -webkit-text-fill-color: var(--color-fg);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 100;
+  transform: translateY(-120%);
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0.75rem);
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
 }

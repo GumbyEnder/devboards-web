@@ -1,6 +1,11 @@
 import { COLUMNS, VERBS } from '../lib/constants'
+import { useInViewOnce } from '../hooks/useInViewOnce'
+
+const STAGGER_MS = 70
 
 export function Protocol() {
+  const { ref: verbsRef, inView } = useInViewOnce<HTMLOListElement>()
+
   return (
     <section id="protocol" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -17,11 +22,16 @@ export function Protocol() {
           </p>
         </div>
 
-        <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <ol
+          ref={verbsRef}
+          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+          data-stagger={inView ? 'on' : 'off'}
+        >
           {VERBS.map((verb, i) => (
             <li
               key={verb.name}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-bg-elevated p-4 transition hover:border-border-strong hover:bg-bg-panel"
+              className="group stagger-item relative overflow-hidden rounded-2xl border border-border bg-bg-elevated p-4 transition hover:border-border-strong hover:bg-bg-panel"
+              style={inView ? { animationDelay: `${i * STAGGER_MS}ms` } : undefined}
             >
               <div className="mb-6 flex items-center justify-between">
                 <span

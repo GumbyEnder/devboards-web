@@ -21,7 +21,7 @@ const items = [
   },
   {
     title: 'Copy-out beats lock-in',
-    body: 'Protocol docs, JSON shapes, and harness-friendly briefs. Your runners stay yours.',
+    body: 'Open source, protocol docs, MCP + HTTP, JSON shapes. Your runners stay yours — pin a tag while we are on 0.x.',
   },
 ]
 

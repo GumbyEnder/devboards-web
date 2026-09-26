@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { APP_LOGIN, APP_REGISTER, NAV } from '../lib/constants'
+import { shouldCloseOnKey, trapFocusTarget } from '../lib/mobileMenu'
 import { Logo } from './Logo'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const wasOpen = useRef(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -19,6 +24,44 @@ export function Nav() {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  // Focus first item when opening; restore toggle when closing.
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true
+      const panel = panelRef.current
+      const first = panel?.querySelector<HTMLElement>('a[href], button:not([disabled])')
+      first?.focus()
+      return
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false
+      toggleRef.current?.focus()
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (shouldCloseOnKey(e.key)) {
+        e.preventDefault()
+        setOpen(false)
+        return
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return
+      const target = trapFocusTarget(panelRef.current, document.activeElement, e.shiftKey)
+      if (target) {
+        e.preventDefault()
+        target.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  const close = () => setOpen(false)
 
   return (
     <header
@@ -59,10 +102,11 @@ export function Nav() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg-elevated text-fg md:hidden"
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls={menuId}
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
         >
@@ -79,7 +123,11 @@ export function Nav() {
 
       {open && (
         <div
-          id="mobile-nav"
+          ref={panelRef}
+          id={menuId}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
           className="border-t border-border bg-bg/95 px-5 py-4 backdrop-blur-xl md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
@@ -88,7 +136,7 @@ export function Nav() {
                 key={item.href}
                 href={item.href}
                 className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-fg-muted hover:bg-bg-hover hover:text-fg"
-                onClick={() => setOpen(false)}
+                onClick={close}
               >
                 {item.label}
               </a>
@@ -98,12 +146,14 @@ export function Nav() {
             <a
               href={APP_LOGIN}
               className="rounded-lg border border-border px-3 py-2.5 text-center text-[15px] font-medium text-fg"
+              onClick={close}
             >
               Sign in
             </a>
             <a
               href={APP_REGISTER}
               className="rounded-lg bg-accent px-3 py-2.5 text-center text-[15px] font-semibold text-accent-fg"
+              onClick={close}
             >
               Open app
             </a>

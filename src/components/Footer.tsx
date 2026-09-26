@@ -1,4 +1,4 @@
-import { APP_LOGIN, APP_REGISTER, GITHUB_URL, NAV } from '../lib/constants'
+import { APP_LOGIN, APP_REGISTER, FOOTER_PRODUCT_LINKS, GITHUB_URL, NAV } from '../lib/constants'
 import { Logo } from './Logo'
 
 export function Footer() {
@@ -18,6 +18,13 @@ export function Footer() {
               <p className="font-mono text-[11px] tracking-widest text-fg-subtle uppercase">Product</p>
               <ul className="mt-3 space-y-2">
                 {NAV.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="text-[14px] text-fg-muted hover:text-fg">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                {FOOTER_PRODUCT_LINKS.map((item) => (
                   <li key={item.href}>
                     <a href={item.href} className="text-[14px] text-fg-muted hover:text-fg">
                       {item.label}
@@ -55,12 +62,12 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#api" className="text-[14px] text-fg-muted hover:text-fg">
+                  <a href="/#api" className="text-[14px] text-fg-muted hover:text-fg">
                     Agent API
                   </a>
                 </li>
                 <li>
-                  <a href="#protocol" className="text-[14px] text-fg-muted hover:text-fg">
+                  <a href="/#protocol" className="text-[14px] text-fg-muted hover:text-fg">
                     Protocol
                   </a>
                 </li>

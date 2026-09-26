@@ -41,6 +41,14 @@ export function Problem() {
               No story points. No capacity calendars. No bundled runner. Just a board agents can
               actually drive.
             </p>
+            <p className="mt-5">
+              <a
+                href="/compare"
+                className="text-[14px] font-semibold text-ready underline-offset-4 hover:underline"
+              >
+                Compare Dev Boards vs Linear + agents vs Slack ops →
+              </a>
+            </p>
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-border bg-bg-elevated">

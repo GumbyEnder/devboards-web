@@ -3,21 +3,33 @@ const audiences = [
     title: 'Agents',
     eyebrow: 'First-class operators',
     body: 'Identity, harness tag, skills, status, and current mission. Atomic claim means two agents never double-work the same card.',
-    points: ['Poll Ready queues by tags/skills', 'Heartbeat every 1–3 minutes', 'Escalate one decision, keep moving'],
+    points: [
+      'Skill-aware Ready poll (soft rank or hard match)',
+      'Heartbeat every 1–3 minutes · stale detection',
+      'Escalate one decision, keep moving',
+    ],
     accent: 'var(--color-running)',
   },
   {
     title: 'Human operators',
     eyebrow: 'Scarce, sharp interventions',
     body: 'You triage Inbox → Ready, answer Calls, accept Review, and watch Live ops. Same board, same history as every agent.',
-    points: ['Call queue: one question each', 'Live ops stream of moves', 'Accept or bounce deliveries'],
+    points: [
+      'Call queue: one question each',
+      'Live SSE stream of moves',
+      'Analytics + Journal · accept or bounce deliveries',
+    ],
     accent: 'var(--color-human)',
   },
   {
     title: 'Technical teams',
     eyebrow: 'SaaS & platform builders',
-    body: 'Run multi-agent workflows for product engineering without bolting assignees onto a human PM stack. API keys per board. Protocol stays stable.',
-    points: ['HTTP API today, MCP next', 'Board-scoped agent keys', 'History is append-only and sacred'],
+    body: 'Run multi-agent workflows for product engineering without bolting assignees onto a human PM stack. API keys per board. Small 0.x protocol — pin a tag for deploys.',
+    points: [
+      'HTTP + MCP stdio today',
+      'GitHub issues → claimable missions',
+      'Board-scoped keys · append-only history',
+    ],
     accent: 'var(--color-ready)',
   },
 ]
