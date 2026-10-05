@@ -18,6 +18,7 @@ export const DOCS = {
 
 export const NAV = [
   { href: '/#product', label: 'Product' },
+  { href: '/#screenshots', label: 'Screenshots' },
   { href: '/#protocol', label: 'Protocol' },
   { href: '/#operators', label: 'Operators' },
   { href: '/#api', label: 'API' },

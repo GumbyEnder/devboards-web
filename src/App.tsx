@@ -1,5 +1,6 @@
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
+import { Screenshots } from './components/Screenshots'
 import { Problem } from './components/Problem'
 import { Shipped } from './components/Shipped'
 import { Protocol } from './components/Protocol'
@@ -28,6 +29,7 @@ export default function App() {
         {route === 'home' && (
           <>
             <Hero />
+            <Screenshots />
             <Problem />
             <Shipped />
             <Protocol />
