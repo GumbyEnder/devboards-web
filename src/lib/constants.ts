@@ -19,9 +19,9 @@ export const DOCS = {
 export const NAV = [
   { href: '/#product', label: 'Product' },
   { href: '/#screenshots', label: 'Screenshots' },
-  { href: '/#protocol', label: 'Protocol' },
-  { href: '/#operators', label: 'Operators' },
-  { href: '/#api', label: 'API' },
+  { href: '/compare', label: 'Compare' },
+  { href: '/protocol', label: 'Docs' },
+  { href: '/pricing', label: 'Pricing' },
 ] as const
 
 /** Extra product links shown in the footer (and required by marketing tickets). */
@@ -30,6 +30,7 @@ export const FOOTER_PRODUCT_LINKS = [
   { href: '/changelog', label: 'Changelog' },
   { href: '/protocol', label: 'Protocol docs' },
   { href: '/playground', label: 'Mission JSON' },
+  { href: '/pricing', label: 'Pricing' },
 ] as const
 
 export const VERBS = [

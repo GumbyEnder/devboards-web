@@ -14,6 +14,8 @@ import { ChangelogPage } from './components/ChangelogPage'
 import { ComparePage } from './components/ComparePage'
 import { ProtocolPage } from './components/ProtocolPage'
 import { PlaygroundPage } from './components/PlaygroundPage'
+import { PricingPage } from './components/PricingPage'
+import { NotFoundPage } from './components/NotFoundPage'
 import { useRoute } from './hooks/useRoute'
 
 export default function App() {
@@ -44,6 +46,8 @@ export default function App() {
         {route === 'compare' && <ComparePage />}
         {route === 'protocol' && <ProtocolPage />}
         {route === 'playground' && <PlaygroundPage />}
+        {route === 'pricing' && <PricingPage />}
+        {route === 'not-found' && <NotFoundPage />}
       </main>
       <Footer />
     </div>

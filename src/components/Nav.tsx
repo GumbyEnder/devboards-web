@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { APP_LOGIN, APP_REGISTER, NAV } from '../lib/constants'
+import { APP_URL, APP_LOGIN, NAV } from '../lib/constants'
 import { shouldCloseOnKey, trapFocusTarget } from '../lib/mobileMenu'
 import { Logo } from './Logo'
 
@@ -94,7 +94,7 @@ export function Nav() {
             Sign in
           </a>
           <a
-            href={APP_REGISTER}
+            href={APP_URL}
             className="inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[14px] font-semibold text-accent-fg transition hover:opacity-90"
           >
             Open app
@@ -151,7 +151,7 @@ export function Nav() {
               Sign in
             </a>
             <a
-              href={APP_REGISTER}
+              href={APP_URL}
               className="rounded-lg bg-accent px-3 py-2.5 text-center text-[15px] font-semibold text-accent-fg"
               onClick={close}
             >

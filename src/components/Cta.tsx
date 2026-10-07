@@ -1,4 +1,4 @@
-import { APP_REGISTER, APP_LOGIN, BETA_LINE } from '../lib/constants'
+import { APP_URL, APP_LOGIN, BETA_LINE } from '../lib/constants'
 
 export function Cta() {
   return (
@@ -27,10 +27,10 @@ export function Cta() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href={APP_REGISTER}
+                href={APP_URL}
                 className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-7 text-[15px] font-semibold text-accent-fg transition hover:opacity-90 sm:w-auto sm:min-w-[11rem]"
               >
-                Open app — register
+                Open app
               </a>
               <a
                 href={APP_LOGIN}

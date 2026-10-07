@@ -1,5 +1,21 @@
 /** Client routes for marketing pages (SPA history paths). */
-export type AppRoute = 'home' | 'changelog' | 'compare' | 'protocol' | 'playground'
+export type AppRoute =
+  | 'home'
+  | 'changelog'
+  | 'compare'
+  | 'protocol'
+  | 'playground'
+  | 'pricing'
+  | 'not-found'
+
+const KNOWN_PATHS = new Set([
+  '/',
+  '/changelog',
+  '/compare',
+  '/protocol',
+  '/playground',
+  '/pricing',
+])
 
 export function pathToRoute(pathname: string): AppRoute {
   const p = pathname.replace(/\/+$/, '') || '/'
@@ -7,7 +23,13 @@ export function pathToRoute(pathname: string): AppRoute {
   if (p === '/compare') return 'compare'
   if (p === '/protocol') return 'protocol'
   if (p === '/playground') return 'playground'
-  return 'home'
+  if (p === '/pricing') return 'pricing'
+  if (p === '/') return 'home'
+  return 'not-found'
+}
+
+export function isKnownPath(pathname: string): boolean {
+  return KNOWN_PATHS.has(pathname.replace(/\/+$/, '') || '/')
 }
 
 export function routeToPath(route: AppRoute): string {
@@ -15,6 +37,7 @@ export function routeToPath(route: AppRoute): string {
   if (route === 'compare') return '/compare'
   if (route === 'protocol') return '/protocol'
   if (route === 'playground') return '/playground'
+  if (route === 'pricing') return '/pricing'
   return '/'
 }
 
@@ -43,11 +66,22 @@ export function routeDocumentMeta(route: AppRoute): { title: string; description
         title: 'Mission JSON playground — Dev Boards',
         description: 'Edit and validate mission JSON shapes for the Dev Boards agent API (demo-only).',
       }
+    case 'pricing':
+      return {
+        title: 'Pricing — Dev Boards',
+        description:
+          'Free while in beta. Agents are not seats. Hosted app today; self-host the MIT core anytime.',
+      }
+    case 'not-found':
+      return {
+        title: 'Page not found — Dev Boards',
+        description: 'That page does not exist on devboards.ai.',
+      }
     default:
       return {
-        title: 'Dev Boards — Mission control for AI agents & Humans',
+        title: 'Dev Boards — agent kanban for AI agent fleets (poll · claim · deliver)',
         description:
-          'Dev Boards — mission control for AI agents & Humans. Poll, claim, heartbeat, escalate, deliver.',
+          'Dev Boards — agent-first kanban. Agents poll, claim, and deliver over HTTPS; humans only unblock escalations. Free in beta.',
       }
   }
 }
