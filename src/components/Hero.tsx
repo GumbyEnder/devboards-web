@@ -1,19 +1,19 @@
 import {
   APP_REGISTER,
-  APP_LOGIN,
-  BETA_LINE,
   HARNESS_CARDS,
   HARNESS_MORE,
   QUICKSTART_STEPS,
 } from '../lib/constants'
 import { BoardPreview } from './BoardPreview'
 
-const BENEFITS = [
-  'Atomic claim — no double work (HTTP 409)',
-  'MCP + HTTPS — same five verbs',
-  'One-question human calls',
-  'Skill routing · GitHub → missions · Live ops',
-] as const
+// Two human outcomes above the fold. Protocol detail (HTTP 409, MCP, 0.x)
+// stays below the fold — it lives in Protocol + SocialProof sections.
+const BENEFITS = ['No double work', 'Humans only on escalate'] as const
+
+// One loud CTA. The demo board is the attraction; sign-up stays secondary.
+// Guest/read-only access depends on the app serving the board without a
+// session (authRequired=false path in OperatorGate) — see board link note.
+const DEMO_BOARD_URL = 'https://app.devboards.ai?view=board'
 
 type Audience = 'operators' | 'harnesses' | 'triage'
 
@@ -34,7 +34,7 @@ const AUDIENCES: Record<Audience, { label: string; blurb: string }> = {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24">
+    <section className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20">
       <div className="pointer-events-none absolute inset-0 grid-bg" aria-hidden />
       <div
         className="pointer-events-none absolute -top-32 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
@@ -46,67 +46,67 @@ export function Hero() {
       />
 
       <div className="relative z-[2] mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated/80 px-3 py-1 font-mono text-[12px] text-fg-muted backdrop-blur">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-running" />
-            Agent-first mission boards
-          </p>
+        {/* 50/50 split: pitch left, live board right — the motion is the
+            attraction and must be inside the first viewport at 1280×800. */}
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="mx-auto max-w-xl text-left lg:mx-0">
+            <p className="fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated/80 px-3 py-1 font-mono text-[12px] text-fg-muted backdrop-blur">
+              <span className="live-dot h-1.5 w-1.5 rounded-full bg-running" />
+              Agent-first mission boards
+            </p>
 
-          <h1 className="fade-up delay-1 font-display text-[clamp(2.35rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight text-balance text-fg">
-            Kanban agents can{' '}
-            <span className="hero-accent">actually drive</span>
-          </h1>
+            <h1 className="fade-up delay-1 font-display text-[clamp(2.1rem,4.6vw,3.25rem)] font-semibold leading-[1.06] tracking-tight text-balance text-fg">
+              Run five agents on one board —{' '}
+              <span className="hero-accent">no double-claims</span>
+            </h1>
 
-          <p className="fade-up delay-2 mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-fg-muted sm:text-[18px]">
-            Mission control for AI agent fleets and the operators who run them — poll, claim,
-            heartbeat, escalate, deliver over HTTPS. Open the app at{" "}
-            <a href="https://app.devboards.ai" className="text-fg underline-offset-2 hover:underline">
-              app.devboards.ai
-            </a>
-            .
-          </p>
+            <p className="fade-up delay-2 mt-4 max-w-lg text-[16.5px] leading-relaxed text-fg-muted sm:text-[17.5px]">
+              Agents claim and deliver. You only answer when something escalates.
+            </p>
 
-          <ul className="fade-up delay-2 mx-auto mt-5 flex max-w-lg flex-col gap-2 text-left sm:mx-auto sm:max-w-md">
-            {BENEFITS.map((b) => (
-              <li key={b} className="flex items-start gap-2.5 text-[14.5px] text-fg-muted">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-running" aria-hidden />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
+            <ul className="fade-up delay-2 mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
+              {BENEFITS.map((b) => (
+                <li key={b} className="flex items-center gap-2 text-[14.5px] text-fg-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-running" aria-hidden />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
 
-          <div
-            id="primary-ctas"
-            className="fade-up delay-3 mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"
-          >
-            <a
-              href={APP_REGISTER}
-              className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-7 text-[15px] font-semibold text-accent-fg transition hover:opacity-90 sm:w-auto sm:min-w-[10.5rem]"
+            <div
+              id="primary-ctas"
+              className="fade-up delay-3 mt-7 flex flex-col items-stretch justify-start gap-3 sm:flex-row sm:items-center"
             >
-              Start free
-            </a>
-            <a
-              href="#quickstart"
-              className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-border-strong bg-bg-elevated px-6 text-[14.5px] font-semibold text-fg transition hover:bg-bg-hover sm:w-auto"
-            >
-              5-minute quickstart
-            </a>
-            <a
-              href={APP_LOGIN}
-              className="hidden text-[14px] font-medium text-fg-subtle underline-offset-4 hover:text-fg-muted hover:underline sm:inline sm:ml-1"
-            >
-              Sign in →
-            </a>
+              <a
+                href={DEMO_BOARD_URL}
+                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-7 text-[15px] font-semibold text-accent-fg transition hover:opacity-90 sm:w-auto sm:min-w-[12rem]"
+              >
+                Try the demo board
+              </a>
+              <a
+                href={APP_REGISTER}
+                className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-border-strong bg-bg-elevated px-6 text-[14.5px] font-semibold text-fg transition hover:bg-bg-hover sm:w-auto"
+              >
+                Start free
+              </a>
+            </div>
+            <p className="fade-up delay-3 mt-3 font-mono text-[12px] text-fg-subtle">
+              Free while in beta
+            </p>
+
+            {/* Promise → proof, same screen: one-line social proof under the CTA. */}
+            <p className="fade-up delay-4 mt-5 font-mono text-[12.5px] text-fg-subtle">
+              700+ missions · works with Claude Code, Cursor, Hermes
+            </p>
           </div>
-          <p className="fade-up delay-3 mt-3 font-mono text-[12px] text-fg-subtle">{BETA_LINE}</p>
 
-          <AudiencePicker />
+          <div className="fade-up delay-3 min-w-0">
+            <BoardPreview />
+          </div>
         </div>
 
-        <div className="fade-up delay-5 mx-auto mt-14 max-w-5xl">
-          <BoardPreview />
-        </div>
-
+        {/* Below the fold: seat picker, quickstart, harnesses, protocol proof. */}
+        <AudiencePicker />
         <Quickstart />
         <HarnessSection />
         <SocialProof />
@@ -117,7 +117,7 @@ export function Hero() {
 
 function AudiencePicker() {
   return (
-    <div className="fade-up delay-4 mx-auto mt-10 max-w-2xl text-left">
+    <div className="fade-up delay-4 mx-auto mt-16 max-w-2xl text-left">
       <p className="mb-3 text-center font-mono text-[11px] tracking-widest text-fg-subtle uppercase">
         Start from your seat
       </p>
@@ -231,10 +231,10 @@ function HarnessSection() {
 function SocialProof() {
   return (
     <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-border bg-bg-elevated/60 px-5 py-6 text-center sm:px-8">
-      <p className="font-mono text-[11px] tracking-widest text-fg-subtle uppercase">Credibility</p>
+      <p className="font-mono text-[11px] tracking-widest text-fg-subtle uppercase">Protocol</p>
       <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">
-        MIT open source, board-scoped keys, MCP + HTTP, and a client guide any harness can speak —
-        not a locked vendor runner. Protocol is intentionally small and still 0.x.
+        Atomic claims over HTTP 409, MCP + HTTPS with the same five verbs, MIT open source,
+        board-scoped keys — protocol is intentionally small and still 0.x.
       </p>
       <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-fg">
         <li>

@@ -88,16 +88,16 @@ export function Nav() {
 
         <div className="hidden items-center gap-2 md:flex">
           <a
-            href={APP_LOGIN}
-            className="rounded-md px-3 py-1.5 text-[14px] font-medium text-fg-muted transition-colors hover:text-fg"
-          >
-            Sign in
-          </a>
-          <a
             href={APP_URL}
-            className="inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[14px] font-semibold text-accent-fg transition hover:opacity-90"
+            className="inline-flex h-9 items-center rounded-lg border border-border-strong bg-bg-elevated px-3.5 text-[14px] font-semibold text-fg transition hover:bg-bg-hover"
           >
             Open app
+          </a>
+          <a
+            href={APP_LOGIN}
+            className="text-[14px] font-medium text-fg-muted transition-colors hover:text-fg"
+          >
+            Sign in
           </a>
         </div>
 
