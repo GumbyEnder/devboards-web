@@ -86,10 +86,10 @@ export function Hero() {
               Start free
             </a>
             <a
-              href="#quickstart"
+              href="#product"
               className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-border-strong bg-bg-elevated px-6 text-[14.5px] font-semibold text-fg transition hover:bg-bg-hover sm:w-auto"
             >
-              5-minute quickstart
+              See how it works
             </a>
             <a
               href={APP_LOGIN}
